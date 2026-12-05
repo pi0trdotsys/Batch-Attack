@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  static:
+    name: Static checks (nothing is executed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install tidy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tidy
+      - name: HTML is well-formed
+        run: |
+          # tidy exits 2 on errors, 1 on warnings only
+          tidy -q -e html/anno_1.html || [ $? -eq 1 ]
+      - name: Expected files exist
+        run: |
+          for f in run.bat test.bat html/anno_1.html img/cat.jpg README.md LICENSE; do
+            test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
+          done
+      - name: Scripts reference the page that exists
+        run: grep -q 'html\\anno_1.html' run.bat && grep -q 'html\\anno_1.html' test.bat
+      - name: Warn about machine-specific absolute paths in the page
+        run: |
+          if grep -nE '(src|href)="[A-Za-z]:\\' html/anno_1.html; then
+            echo "::warning file=html/anno_1.html::absolute local path (e.g. D:\\...) - the image will not load on other machines; use ../img/cat.jpg"
+          fi
