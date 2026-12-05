@@ -1,62 +1,54 @@
-# ☠️ Batch-Attack
+# Batch-Attack
 
-**WARNING**:  Batch-Attack is a batch script designed to open an endless number of websites in Google Chrome, which can severely strain your computer's CPU and RAM. Use this script at your own risk, as it may lead to system instability and make your computer unusable.
+**Start-up batch program that can make a PC unusable — educational, use a VM · Program wsadowy przy starcie, który może unieruchomić komputer — edukacyjnie, tylko na VM**
+
+[![License](https://img.shields.io/github/license/pi0trdotsys/Batch-Attack)](LICENSE)
+
+> **WARNING — do not run this on a computer you care about.**
+> Batch-Attack is a batch script that endlessly opens browser windows (Google Chrome), which can severely strain your CPU and RAM and make your computer unusable. It is intended for educational purposes only. Run it only inside a disposable virtual machine, at your own risk.
+
+## What it does
+
+- `run.bat` loops forever: every 2 seconds it starts a new Chrome window in kiosk mode showing the local page `html/anno_1.html`, so windows keep piling up until the system struggles.
+- `html/anno_1.html` is a full-screen "you've been hacked" prank page (in Polish) with an image from `img/cat.jpg`.
+- `test.bat` is the harmless check: it only prints the path of the page and waits for a key press, without opening anything.
 
 ## Features
 
-- **Endless Website Opening**: Automatically launches an infinite number of Chrome windows or tabs.
-- **Resource-Intensive**: Designed to push your system to its limits, affecting performance.
-- **Simple Setup**: Just add the script to your Windows startup folder for automatic execution.
+- Endless Chrome window opening (the resource-intensive behaviour described above).
+- Resource-intensive by design: pushes the system to its limits, affecting performance.
+- Plain Windows batch plus one static HTML page; no installation.
 
-## Installation
+## Tech stack
 
-1. **Download the Script**: Clone the repository.
+- Windows batch (`.bat`)
+- Static HTML/CSS (`html/anno_1.html`)
+- Google Chrome (required by the script)
 
-   ```bash
-   git clone https://github.com/piotrrosinski77/Batch-Attack.git
-   ```
+## Getting started
 
-2. **Add to Startup**: Place the `Batch-Attack.bat` file in your Windows startup folder. You can access the startup folder by typing `shell:startup` in the Run dialog (Win + R).
+Use a disposable virtual machine with Google Chrome installed. Never run it on your main system.
 
-3. **Run the Script**: The script will execute automatically the next time you start your computer.
-
-## Usage
-
-To use Batch-Attack, simply edit the `Batch-Attack.bat` file to specify the websites you want to open. Here's the basic structure:
-
-```batch
-@echo off
-:start
-start chrome "http://example.com"
-goto start
+```bash
+git clone https://github.com/pi0trdotsys/Batch-Attack.git
 ```
 
-### Important Note
-Ensure that you have Google Chrome installed on your system, as the script uses it to open websites.
-
-## Customization
-
-You can customize the script by adding your desired URLs. For example:
-
-```batch
-@echo off
-:start
-start chrome "http://example1.com"
-start chrome "http://example2.com"
-start chrome "http://example3.com"
-goto start
-```
-
-Simply replace `"http://example1.com"` with your desired URLs.
+- Run `test.bat` first to see which page path would be used (nothing is opened).
+- `run.bat` starts the endless loop. To stop it, close the console window it runs in (or kill the `cmd` process), then close the leftover Chrome windows, or simply revert the VM snapshot.
+- If a copy ever ends up in a Windows Startup folder (`shell:startup`) on a real machine, remove it from there.
 
 ## Disclaimer
 
-**Batch-Attack is intended for educational purposes only.** Use it responsibly and be aware of the potential consequences of running a resource-intensive script. You may want to test it on a non-essential machine to avoid disrupting your main system's functionality.
+**Batch-Attack is intended for educational purposes only.** Use it responsibly and be aware of the potential consequences of running a resource-intensive script. Test it only on a non-essential machine or virtual machine to avoid disrupting your main system's functionality.
 
 ## Contributing
 
 Contributions are welcome! If you have ideas for enhancements or new features, feel free to fork the repository and submit a pull request.
 
----
+## Project status
 
-Feel free to reach out if you have any questions or need further assistance!
+Stable / low activity
+
+## License
+
+MIT — see [LICENSE](LICENSE).
