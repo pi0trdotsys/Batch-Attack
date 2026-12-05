@@ -1,0 +1,5 @@
+# Windows / editor
+Thumbs.db
+.DS_Store
+*.swp
+*~
