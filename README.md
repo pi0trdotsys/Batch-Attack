@@ -1,10 +1,10 @@
 # Batch-Attack
 
-**Start-up batch program that can make a PC unusable — educational, use a VM · Program wsadowy przy starcie, który może unieruchomić komputer — edukacyjnie, tylko na VM**
+**Start-up batch program that can make a PC unusable - educational, use a VM · Program wsadowy przy starcie, który może unieruchomić komputer - edukacyjnie, tylko na VM**
 
 [![License](https://img.shields.io/github/license/pi0trdotsys/Batch-Attack)](LICENSE)
 
-> **WARNING — do not run this on a computer you care about.**
+> **WARNING - do not run this on a computer you care about.**
 > Batch-Attack is a batch script that endlessly opens browser windows (Google Chrome), which can severely strain your CPU and RAM and make your computer unusable. It is intended for educational purposes only. Run it only inside a disposable virtual machine, at your own risk.
 
 ## What it does
@@ -51,4 +51,4 @@ Stable / low activity
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
