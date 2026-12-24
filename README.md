@@ -26,16 +26,16 @@ nothing and changes no files. The computer simply runs out of resources.
 
 <div align="center">
 
-<img src="docs/screenshots/prank-page.png" width="80%" alt="The prank page: “ZOSTAŁEŚ ZHAKOWANY” (you have been hacked) in white letters on black, and a cat in a hoodie next to a laptop" />
+<img src="docs/screenshots/en/prank-page.png" width="80%" alt="The prank page: “YOU HAVE BEEN HACKED” in white letters on black, and a cat in a hoodie next to a laptop" />
 
-<sub>the page that every new window shows (in Polish: "you have been hacked")</sub>
+<sub>the page that every new window shows (in Polish on a computer set to Polish)</sub>
 
 </div>
 
 ## Features
 
 - **Endless windows**: every 2 seconds `run.bat` opens one more full-screen Chrome window, so they pile up until the system struggles.
-- **A prank page**: `html/anno_1.html` fills the screen with a glitching "you have been hacked" (in Polish) and a cat in a hoodie.
+- **A prank page**: `html/anno_1.html` fills the screen with a glitching "you have been hacked" (in Polish or in English, like the browser) and a cat in a hoodie.
 - **A harmless check**: `test.bat` only prints the path of the page and waits for a key. It opens nothing.
 - **Nothing to install**: plain Windows batch and one static HTML page. The script needs Google Chrome.
 

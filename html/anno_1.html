@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zostałeś Zhakowany</title>
+    <title>You Have Been Hacked</title>
     <style>
         body {
             background-color: black;
@@ -51,7 +51,15 @@
     </style>
 </head>
 <body>
-    <h1 class="glitch">ZOSTAŁEŚ ZHAKOWANY</h1>
+    <h1 class="glitch" id="message">YOU HAVE BEEN HACKED</h1>
 	 <img src="../img/cat.jpg" alt="cat" class="cat">
+    <script>
+        // English for everyone, Polish on a computer set to Polish.
+        if (navigator.language.toLowerCase().startsWith("pl")) {
+            document.documentElement.lang = "pl";
+            document.title = "Zostałeś Zhakowany";
+            document.getElementById("message").textContent = "ZOSTAŁEŚ ZHAKOWANY";
+        }
+    </script>
 </body>
 </html>

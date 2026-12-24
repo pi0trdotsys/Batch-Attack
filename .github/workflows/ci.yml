@@ -35,6 +35,10 @@ jobs:
           for f in run.bat test.bat html/anno_1.html img/cat.jpg README.md LICENSE; do
             test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
           done
+      - name: The page speaks English and Polish
+        run: |
+          grep -q '>YOU HAVE BEEN HACKED</h1>' html/anno_1.html
+          grep -q '"ZOSTAŁEŚ ZHAKOWANY"' html/anno_1.html
       - name: Scripts reference the page that exists
         run: grep -q 'html\\anno_1.html' run.bat && grep -q 'html\\anno_1.html' test.bat
       - name: Warn about machine-specific absolute paths in the page
